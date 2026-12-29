@@ -1,0 +1,131 @@
+.dae-music-player {
+  position: fixed;
+  left: 24px;
+  right: auto;
+  bottom: 24px;
+  z-index: 99999;
+
+  width: 68px;
+  height: 68px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #ff71b6, #a56bff, #4bdcff);
+  color: white;
+
+  box-shadow:
+    0 0 15px rgba(255,113,182,.5),
+    0 0 30px rgba(165,107,255,.3);
+
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform .3s ease, box-shadow .3s ease;
+  isolation: isolate;
+}
+
+.dae-music-player::before {
+  content: "⭐ 🌸 ✨";
+  position: absolute;
+  inset: -17px;
+  z-index: -1;
+  border: 2px dashed rgba(255,190,230,.85);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  font-size: 12px;
+  animation: daeOrbit 7s linear infinite;
+  pointer-events: none;
+}
+
+.dae-music-player:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 25px #ff71b6, 0 0 40px #a56bff;
+}
+
+.dae-music-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 29px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.dae-music-label {
+  display: none !important;
+}
+
+.dae-music-player.is-playing {
+  background: linear-gradient(135deg, #ff4fa3, #925cff, #30cfff);
+  animation: daeGlow 2s ease-in-out infinite;
+}
+
+.dae-music-player.is-playing .dae-music-icon {
+  animation: daeMusicPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes daeOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes daeGlow {
+  0%, 100% { box-shadow: 0 0 15px #ff71b6, 0 0 25px #a56bff; }
+  50% { box-shadow: 0 0 25px #4bdcff, 0 0 40px #ff71b6; }
+}
+
+@keyframes daeMusicPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: .75; }
+}
+
+@media (max-width: 600px) {
+  .dae-music-player {
+    left: 16px;
+    right: auto;
+    bottom: 16px;
+    width: 60px;
+    height: 60px;
+  }
+}
+/* Keep music player visible on every screen */
+#dae-music-player.dae-music-player {
+  position: fixed !important;
+  left: max(16px, env(safe-area-inset-left)) !important;
+  right: auto !important;
+  bottom: max(16px, env(safe-area-inset-bottom)) !important;
+
+  z-index: 2147483647 !important;
+
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+
+  width: 60px;
+  height: 60px;
+}
+
+#dae-music-player .dae-music-icon {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+@media (min-width: 601px) {
+  #dae-music-player.dae-music-player {
+    width: 68px;
+    height: 68px;
+    left: 24px !important;
+    bottom: 24px !important;
+  }
+}
